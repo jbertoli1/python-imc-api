@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:15.15-trixie
+    container_name: postgres-trixie
+    restart: always
+    environment:
+      POSTGRES_DB: dev_imc
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app  
+
+volumes:
+  postgres_data:
